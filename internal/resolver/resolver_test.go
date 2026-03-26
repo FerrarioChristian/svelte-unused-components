@@ -13,6 +13,8 @@ func TestResolver_Resolve(t *testing.T) {
 		PackageName: "@acme/ui",
 		BaseURL:     "src",
 		Aliases: []config.Alias{
+			{Find: "#lib/", Replacements: []string{"src/lib/"}, Wildcard: true},
+			{Find: "#lib", Replacements: []string{"src/lib/index.ts"}, MatchPrefix: false},
 			{Find: "$components", Replacements: []string{"src/components"}, MatchPrefix: true},
 			{Find: "$lib", Replacements: []string{"src/lib"}, MatchPrefix: true},
 			{Find: "@/", Replacements: []string{"src/"}, Wildcard: true},
@@ -56,6 +58,9 @@ func TestResolver_Resolve(t *testing.T) {
 		{"directory index", "src/routes/+page.svelte", "../lib/helpers", "src/lib/helpers/index.ts", false, true},
 		{"$lib prefix alias", "src/routes/+page.svelte", "$lib/Button.svelte", "src/lib/Button.svelte", false, true},
 		{"$lib exact barrel", "src/routes/+page.svelte", "$lib", "src/lib/index.ts", false, true},
+		{"#lib subpath import", "src/routes/+page.svelte", "#lib/Button.svelte", "src/lib/Button.svelte", false, true},
+		{"#lib subpath import with query", "src/routes/+page.svelte", "#lib/Button.svelte?raw", "src/lib/Button.svelte", false, true},
+		{"#lib exact subpath import", "src/routes/+page.svelte", "#lib", "src/lib/index.ts", false, true},
 		{"custom kit alias", "src/routes/+page.svelte", "$components/Modal.svelte", "src/components/Modal.svelte", false, true},
 		{"wildcard tsconfig alias", "src/routes/+page.svelte", "@/components/Modal.svelte", "src/components/Modal.svelte", false, true},
 		{"root-relative vite path", "index.html", "/src/main.ts", "src/main.ts", false, true},

@@ -374,8 +374,14 @@ func isVirtualOrExternalSpecifier(spec string) bool {
 }
 
 func stripQueryAndHash(spec string) string {
-	if idx := strings.IndexAny(spec, "?#"); idx >= 0 {
-		return spec[:idx]
+	// Node.js subpath imports begin with '#' (e.g. "#lib/Button.svelte"), so '#' at index 0
+	// is part of the specifier rather than a URL fragment.
+	start := 0
+	if strings.HasPrefix(spec, "#") {
+		start = 1
+	}
+	if idx := strings.IndexAny(spec[start:], "?#"); idx >= 0 {
+		return spec[:start+idx]
 	}
 	return spec
 }
