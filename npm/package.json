@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "Zero-dependency pure-Go static analyzer to detect unused .svelte components in Svelte, SvelteKit, and Vite codebases.",
   "license": "MIT",
+  "author": {
+    "name": "Christian Ferrario",
+    "email": "chri.fer.emi@gmail.com",
+    "url": "https://github.com/FerrarioChristian"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FerrarioChristian/svelte-unused-components.git"
