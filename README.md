@@ -15,11 +15,33 @@ A fast, zero-dependency, pure-Go static analyzer that detects dead `.svelte` com
 
 ## Installation
 
+### `npx` / `bunx` (no Go required)
+
+```sh
+npx svelte-unused-components
+# or with Bun
+bunx svelte-unused-components
+```
+
+Or install as a dev dependency in your Svelte/SvelteKit project:
+
+```sh
+npm install -D svelte-unused-components
+# or
+bun add -D svelte-unused-components
+```
+
+### `go install`
+
 ```sh
 go install github.com/FerrarioChristian/svelte-unused-components/cmd/suc@latest
 ```
 
-Or build from source:
+### Precompiled Binaries
+
+Download the archive for macOS, Linux, or Windows from the [GitHub Releases](https://github.com/FerrarioChristian/svelte-unused-components/releases) page.
+
+### Build from Source
 
 ```sh
 git clone https://github.com/FerrarioChristian/svelte-unused-components.git

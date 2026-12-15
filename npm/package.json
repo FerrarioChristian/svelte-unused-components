@@ -1,0 +1,35 @@
+{
+  "name": "svelte-unused-components",
+  "version": "1.0.0",
+  "description": "Zero-dependency pure-Go static analyzer to detect unused .svelte components in Svelte, SvelteKit, and Vite codebases.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerrarioChristian/svelte-unused-components.git"
+  },
+  "homepage": "https://github.com/FerrarioChristian/svelte-unused-components#readme",
+  "bugs": {
+    "url": "https://github.com/FerrarioChristian/svelte-unused-components/issues"
+  },
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "vite",
+    "dead-code",
+    "unused-components",
+    "static-analysis",
+    "cli"
+  ],
+  "bin": {
+    "suc": "bin/suc.js",
+    "svelte-unused-components": "bin/suc.js"
+  },
+  "files": [
+    "bin/suc.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
