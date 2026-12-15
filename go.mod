@@ -1,3 +1,4 @@
 module github.com/FerrarioChristian/svelte-unused-components
 
-go 1.22.6
+go 1.23
+
